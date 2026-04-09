@@ -24,6 +24,11 @@ program test(fifo_if.DRV vdrv, fifo_if.MON vmon);
       8: ts.tc8_full_to_empty();
       9: ts.tc9_empty_to_full();
       10: ts.tc10_random_ops();
+      11: ts.tc11_assert_cov_stress();
+      default: begin
+        tb_logger::err("TEST", $sformatf("Unsupported TC=%0d, running TC11", tc));
+        ts.tc11_assert_cov_stress();
+      end
     endcase
 
     $finish;

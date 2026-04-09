@@ -1,9 +1,11 @@
 ../dut/fifo_m.sv
+../dut/fifo_assertions.sv
 
 ../tb/fifo_if.sv
 ../tb/tb_logger.sv
 
 ../tb/transaction.sv
+../tb/fifo_coverage.sv
 ../tb/generator.sv
 ../tb/driver.sv
 ../tb/monitor.sv

@@ -179,4 +179,70 @@ class fifo_test_suite;
 
   endtask
 
+
+  task tc11_assert_cov_stress();
+
+    tb_logger::info("TEST_SUITE","TC11: Assertion and Coverage stress");
+
+    env.pre_test();
+    env.start_agents();
+
+    // Phase 1: Fill to full and then push overflow attempts
+    while (!vmon.full) begin
+      @(posedge vdrv.clk);
+      vdrv.cb.wr <= 1;
+      vdrv.cb.rd <= 0;
+      vdrv.cb.datain <= $urandom;
+    end
+
+    repeat (4) begin
+      @(posedge vdrv.clk);
+      vdrv.cb.wr <= 1;
+      vdrv.cb.rd <= 0;
+      vdrv.cb.datain <= $urandom;
+    end
+
+    // Phase 2: Drain directly from full to empty to close full-to-empty transition coverage
+    while (!vmon.empty) begin
+      @(posedge vdrv.clk);
+      vdrv.cb.wr <= 0;
+      vdrv.cb.rd <= 1;
+    end
+
+    repeat (4) begin
+      @(posedge vdrv.clk);
+      vdrv.cb.wr <= 0;
+      vdrv.cb.rd <= 1;
+    end
+
+    // Phase 3: Refill to active occupancy and stress simultaneous read/write
+    repeat (`BUF_SIZE/2) begin
+      @(posedge vdrv.clk);
+      vdrv.cb.wr <= 1;
+      vdrv.cb.rd <= 0;
+      vdrv.cb.datain <= $urandom;
+    end
+
+    repeat (16) begin
+      @(posedge vdrv.clk);
+      vdrv.cb.wr <= 1;
+      vdrv.cb.rd <= 1;
+      vdrv.cb.datain <= $urandom;
+    end
+
+    // Phase 4: Random mixed traffic to exercise more cover bins
+    repeat (64) begin
+      @(posedge vdrv.clk);
+      vdrv.cb.wr <= $urandom_range(0,1);
+      vdrv.cb.rd <= $urandom_range(0,1);
+      vdrv.cb.datain <= $urandom;
+    end
+
+    vdrv.cb.wr <= 0;
+    vdrv.cb.rd <= 0;
+
+    repeat (10) @(posedge vdrv.clk);
+
+  endtask
+
 endclass

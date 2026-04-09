@@ -1,0 +1,35 @@
+# VCS simulator outputs
+sim/simv
+sim/simv.daidir/
+sim/simv.vdb/
+sim/csrc/
+sim/coverage_merged/
+sim/ucli.key
+sim/cm.log
+sim/compile.log
+sim/*.log
+sim/fifo.vcd
+sim/sim_all
+sim/.fsm.sch.verilog.xml
+
+# IUS/Cadence outputs
+INCA_libs/
+irun.key
+waves.shm/
+*.cov
+cov_dir/
+coverage_ius/
+coverage_report_ius.txt
+
+# Verdi/novas outputs
+verdiLog/
+
+# DVE
+DVEfiles/
+
+# VCS license/flex logs
+*flex*.log
+
+# Generic
+*.vpd
+*.key

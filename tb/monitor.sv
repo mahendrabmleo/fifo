@@ -2,10 +2,12 @@ class monitor;
 
   virtual fifo_if.MON vif;
   mailbox mon2scb;
+  fifo_coverage cov;
 
   function new(virtual fifo_if.MON vif, mailbox mon2scb);
     this.vif = vif;
     this.mon2scb = mon2scb;
+    this.cov = new();
   endfunction
 
   task run();
@@ -25,6 +27,12 @@ class monitor;
       tr.dataout = vif.dataout;
       tr.full    = vif.full;
       tr.empty   = vif.empty;
+      tr.counter = vif.counter;
+      tr.rdptr   = vif.rdptr;
+      tr.wdptr   = vif.wdptr;
+
+      if (!vif.rst)
+        cov.sample(tr);
 
       mon2scb.put(tr);
 
